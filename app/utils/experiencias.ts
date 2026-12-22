@@ -1,7 +1,7 @@
 export type tagsLinguagem =
   | 'Go'
   | 'Gin'
-  | 'MongoSQL'
+  | 'MongoDB'
   | 'React'
   | 'Vue'
   | 'TS'
@@ -10,6 +10,10 @@ export type tagsLinguagem =
   | 'Java'
   | 'Spring Boot'
   | 'API'
+  | 'PostgreSQL'
+  | 'S3'
+  | 'SSO'
+  | 'MySQL'
   | 'Micro-serviço'
   | 'Nuxt'
   | 'Tailwind'
@@ -28,27 +32,27 @@ export interface Experiencia {
 
 export const experiencias: Experiencia[] = [
   {
-    categoria: 'Estágio',
+    categoria: 'Bolsa de pesquisa',
     atual: true,
-    titulo: 'Estagiária Full Stack',
+    titulo: 'Bolsista de Desenvolvimento Full Stack',
     instituicao: 'CBPF — Centro Brasileiro de Pesquisas Físicas',
     conteudo:
-      'Desenvolvimento de ferramentas web para apoio a equipes de pesquisa científica. Implementação de dashboards interativos com Vue.js e APIs em Go conectadas ao banco de dados MongoSQL.',
+      'Bolsa de pesquisa pela FACC, com atuação na equipe web do CBPF. Desenvolvo sistemas web internos com Nuxt e Go, como um medidor de rede e um guia de instalação de VPN. Também modernizo sistemas antigos: já trabalhei em quatro deles, em tarefas como migração para PostgreSQL e integração com login único (SSO). No dia a dia, atualizo dependências, acompanho novas tecnologias, uso logs para encontrar e corrigir bugs e dou suporte ao portal gov.br e a outros projetos.',
     cidade: 'Rio de Janeiro, RJ',
     dataInicio: 'Abril 2026',
     dataFim: 'Presente',
-    tagsLinguagem: ['Vue', 'Go', 'MongoSQL', 'Nuxt', 'Tailwind'],
+    tagsLinguagem: ['Nuxt', 'Vue', 'TS', 'Go', 'Gin', 'PostgreSQL', 'S3', 'SSO', 'Bun'],
   },
   {
     categoria: 'Extensão',
     atual: true,
-    titulo: 'Administrador de Equipamentos',
+    titulo: 'LIMS: sistema de gestão de laboratório',
     instituicao: 'Faculdade SENAC — Sistemas de Informação',
     conteudo:
-      'Desenvolvimento de um projeto Administrador de Equipamentos, feito por meio da elaboração de um sistema ...',
-    cidade: 'Cidade, SP',
+      'Projeto de extensão para controlar equipamentos, pedidos, fornecedores e manutenções de um laboratório. Começou como um sistema desktop em Java com Swing. A terceira versão é um sistema web, com API em Spring Boot e banco MySQL.',
+    cidade: 'São Paulo, SP',
     dataInicio: 'Abril 2025',
     dataFim: 'Presente',
-    tagsLinguagem: ['Java', 'Spring Boot', 'Micro-serviço'],
+    tagsLinguagem: ['Java', 'MySQL', 'Spring Boot'],
   },
 ]

@@ -18,10 +18,10 @@
 
 <template>
   <div
-    class="rounded-2xl border border-t-5 border-border border-t-primary bg-secondary-foreground p-6 px-9 py-8">
+    class="rounded-2xl border border-t-5 border-border border-t-primary bg-secondary-foreground px-5 py-6 sm:px-9 sm:py-8">
     <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
       <div>
-        <div class="mb-4 flex gap-3">
+        <div class="mb-4 flex flex-wrap gap-3">
           <span
             class="rounded-full bg-primary px-3 py-1 text-xs font-semibold tracking-wide text-primary-foreground uppercase">
             {{ categoria }}

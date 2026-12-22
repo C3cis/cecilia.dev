@@ -12,8 +12,9 @@
   })
 </script>
 <template>
-  <div class="relative rounded-2xl border border-t-5 border-border border-t-primary bg-card p-9">
-    <div class="mb-2 flex items-start justify-between">
+  <div
+    class="relative rounded-2xl border border-t-5 border-border border-t-primary bg-card p-5 sm:p-9">
+    <div class="mb-4 flex flex-col gap-3 sm:mb-2 sm:flex-row sm:items-start sm:justify-between">
       <div class="flex gap-2">
         <span
           class="rounded-full bg-primary px-3 py-1 text-xs font-semibold tracking-wide text-primary-foreground uppercase">
@@ -26,7 +27,7 @@
         </span>
       </div>
 
-      <div class="text-right">
+      <div class="sm:text-right">
         <span class="text-sm text-muted-foreground"> {{ dataInicio }} — {{ dataFim }} </span>
         <p class="text-sm text-muted-foreground/70">{{ cidade }}</p>
       </div>

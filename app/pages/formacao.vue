@@ -22,13 +22,15 @@
         class="w-max rounded-full border border-primary px-6 py-1 text-lg text-primary no-underline">
         Formação
       </h3>
-      <h1 class="mt-8 text-left text-6xl font-bold text-primary italic">Cursos & Certificações</h1>
+      <h1 class="mt-8 text-left text-4xl font-bold text-primary italic sm:text-5xl md:text-6xl">
+        Cursos & Certificações
+      </h1>
 
-      <p class="mt-8 max-w-[65ch] text-left text-lg leading-relaxed text-secondary">
+      <p class="mt-8 max-w-[65ch] text-left text-lg leading-relaxed text-muted-foreground">
         Formação acadêmica, certificações técnicas e o que estou estudando agora.
       </p>
     </div>
-    <div class="mt-10 flex flex-row gap-10 font-serif">
+    <div class="mt-10 flex flex-wrap gap-x-10 gap-y-5 font-serif">
       <div class="flex items-center gap-3">
         <span class="text-4xl font-bold text-primary">5</span>
         <p class="max-w-[9ch] text-sm leading-tight text-muted-foreground italic">Certificados</p>
@@ -39,7 +41,7 @@
       </div>
       <div class="flex items-center gap-3">
         <span class="text-4xl font-bold text-primary">4</span>
-        <p class="max-w-[25ch]italic text-sm leading-tight text-muted-foreground">Áreas de Foco</p>
+        <p class="max-w-[25ch] text-sm leading-tight text-muted-foreground italic">Áreas de Foco</p>
       </div>
     </div>
   </section>

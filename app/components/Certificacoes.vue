@@ -13,13 +13,13 @@
 
 <template>
   <div
-    class="relative flex flex-col gap-4 rounded-2xl border border-border bg-card px-7 py-8 transition-colors hover:border-primary/40 md:flex-row md:items-center md:gap-9">
+    class="relative flex flex-col gap-4 rounded-2xl border border-border bg-card px-5 py-7 transition-colors hover:border-primary/40 sm:px-7 sm:py-8 md:flex-row md:items-center md:gap-9">
     <span
       v-if="status"
       class="absolute top-0 left-6 -translate-y-1/2 rounded-full border border-border bg-muted px-3 py-1 text-[10px] font-semibold tracking-wide text-muted-foreground uppercase">
       {{ status }}
     </span>
-    
+
     <div v-else class="flex shrink-0 md:w-8">
       <span
         class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-primary text-primary">

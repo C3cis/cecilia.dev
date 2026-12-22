@@ -1,37 +1,49 @@
-// Tags permitidas. Se precisar de outra (ex: 'Nuxt'), é só adicionar aqui na união.
-export type TagProjeto = 'Go' | 'Gin' | 'MongoSQL' | 'React' | 'Vue' | 'TS' | 'JS' | 'Bun'
-
 export interface Projeto {
-  foto: string
-  tags: TagProjeto[]
   titulo: string
-  conteudo: string
+  tipo: string
+  resumo: string
+  destaques: string[]
+  stack: string[]
   linkGit: string
+  imagem?: string
+  /** Quadro com as camadas do sistema; com ele, a imagem abre pela setinha */
+  estrutura?: { camada: string; funcao: string }[]
 }
 
+// Projetos com código aberto no meu GitHub
 export const projetos: Projeto[] = [
   {
-    foto: '/proj1.jpeg',
-    tags: ['Gin', 'TS', 'Bun', 'MongoSQL'],
-    titulo: 'Projeto Gestão Administrativa',
-    conteudo:
-      'Aplicação web desenvolvida na arquitetura MVC para controle e gerenciamento administrativo de equipamentos.',
+    titulo: 'Gestão de Equipamentos',
+    tipo: 'Primeiro projeto de estudo',
+    resumo:
+      'Meu primeiro projeto full stack, feito com a orientação do meu mentor no CBPF. É um painel de equipamentos, funcionários, manutenções e pedidos. Não está finalizado: ele registra a minha evolução.',
+    destaques: [
+      'Dashboard com pedidos urgentes, equipamentos em manutenção e ausências',
+      'API em Go com rotas de cadastro, listagem e exclusão',
+      'Interface em português e inglês, com tema claro e escuro',
+    ],
+    stack: ['Go', 'Gin', 'MongoDB', 'Nuxt', 'TypeScript', 'Tailwind'],
     linkGit: 'https://github.com/C3cis/Projeto-Gestao-go',
+    imagem: '/projetos/gestao.jpg',
   },
   {
-    foto: '/proj4.jpeg',
-    tags: ['Go', 'Gin', 'MongoSQL'],
-    titulo: 'Site de Portal Empreendedor',
-    conteudo:
-      'Desenvolvimento web de um portal informativo sobre empreendedorismo, transformação digital e ecossistema de negócios.',
-    linkGit: 'https://github.com/C3cis/site-empreendedorismo',
-  },
-  {
-    foto: '/proj3.jpeg',
-    tags: ['Vue', 'TS'],
-    titulo: 'Aplicativo e-commerce',
-    conteudo:
-      'Desenvolvimento de um aplicativo web de e-commerce, com funcionalidades de carrinho de compras, checkout e integração com API.',
-    linkGit: 'https://github.com/C3cis',
+    titulo: 'LIMS',
+    tipo: 'Extensão SENAC',
+    resumo:
+      'Sistema web de gestão de laboratório: equipamentos, pedidos, manutenções, funcionários e relatórios. Começou como um sistema desktop em Java Swing e hoje está na terceira versão.',
+    destaques: [
+      'API REST em Spring Boot, documentada com Swagger',
+      'Telas e permissões diferentes para gerente, operador, técnico e solicitante',
+      'Regras de negócio, como impedir dois chamados abertos para a mesma unidade',
+    ],
+    stack: ['Java', 'Spring Boot', 'JPA', 'MySQL', 'Thymeleaf', 'JavaScript'],
+    linkGit: 'https://github.com/C3cis/projeto-lims-v3',
+    imagem: '/projetos/lims.jpg',
+    estrutura: [
+      { camada: 'Interface', funcao: 'Thymeleaf e JavaScript' },
+      { camada: 'API REST', funcao: 'Spring Boot' },
+      { camada: 'Serviços', funcao: 'regras de negócio' },
+      { camada: 'Dados', funcao: 'JPA e MySQL' },
+    ],
   },
 ]
