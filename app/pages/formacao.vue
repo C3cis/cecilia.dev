@@ -14,6 +14,12 @@
       linkCertificado: certificado.link,
     }))
   })
+
+  // Certificado com status ainda está em andamento, então não entra na conta.
+  const concluidos = computed(() => certificados.value.filter((certificado) => !certificado.status))
+  const totalHoras = computed(() =>
+    concluidos.value.reduce((total, certificado) => total + certificado.horas, 0),
+  )
 </script>
 <template>
   <section id="formacao" class="py-18">
@@ -32,12 +38,16 @@
     </div>
     <div class="mt-10 flex flex-wrap gap-x-10 gap-y-5 font-serif">
       <div class="flex items-center gap-3">
-        <span class="text-4xl font-bold text-primary">5</span>
-        <p class="max-w-[9ch] text-sm leading-tight text-muted-foreground italic">Certificados</p>
+        <span class="text-4xl font-bold text-primary">{{ concluidos.length }}</span>
+        <p class="max-w-[9ch] text-sm leading-tight text-muted-foreground italic">
+          {{ concluidos.length === 1 ? 'Certificado' : 'Certificados' }}
+        </p>
       </div>
       <div class="flex items-center gap-3">
-        <span class="text-4xl font-bold text-primary">120h+</span>
-        <p class="max-w-[9ch] text-sm leading-tight text-muted-foreground italic">de Estudos</p>
+        <span class="text-4xl font-bold text-primary">{{ totalHoras }}h</span>
+        <p class="max-w-[9ch] text-sm leading-tight text-muted-foreground italic">
+          em certificados
+        </p>
       </div>
       <div class="flex items-center gap-3">
         <span class="text-4xl font-bold text-primary">4</span>
