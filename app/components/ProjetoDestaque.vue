@@ -1,17 +1,24 @@
 <script setup lang="ts">
   import type { Projeto } from '~/utils/projetosDesen'
 
-  defineProps({
+  const props = defineProps({
     projeto: { type: Object as PropType<Projeto>, required: true },
   })
 
   const aberto = ref(false)
   const id = useId()
+  const abreTela = computed(() => Boolean(props.projeto.estrutura && props.projeto.imagem))
+
+  function alternar(evento: MouseEvent): void {
+    if (abreTela.value && cliqueNoCard(evento)) aberto.value = !aberto.value
+  }
 </script>
 
 <template>
   <article
-    class="grid grid-cols-1 gap-6 rounded-3xl border border-border bg-card p-6 shadow-xl shadow-black/20 transition-colors duration-300 hover:border-muted-medium sm:p-8 md:grid-cols-12 md:gap-8 lg:gap-12">
+    class="group/card grid grid-cols-1 gap-6 rounded-3xl border border-border bg-card p-6 shadow-xl shadow-black/20 transition-colors duration-300 hover:border-muted-medium sm:p-8 md:grid-cols-12 md:gap-8 lg:gap-12"
+    :class="{ 'cursor-pointer': abreTela }"
+    @click="alternar">
     <div class="max-w-sm md:col-span-4 md:max-w-none">
       <dl
         v-if="projeto.estrutura"
@@ -69,7 +76,8 @@
         :id="id"
         :aberto="aberto"
         :src="projeto.imagem"
-        :titulo="projeto.titulo" />
+        :titulo="projeto.titulo"
+        @click.stop />
     </div>
   </article>
 </template>

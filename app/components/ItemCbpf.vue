@@ -1,17 +1,23 @@
 <script setup lang="ts">
   import type { ProjetoCbpf } from '~/utils/projetosCbpf'
 
-  defineProps({
+  const props = defineProps({
     projeto: { type: Object as PropType<ProjetoCbpf>, required: true },
   })
 
   const aberto = ref(false)
   const id = useId()
+
+  function alternar(evento: MouseEvent): void {
+    if (props.projeto.imagem && cliqueNoCard(evento)) aberto.value = !aberto.value
+  }
 </script>
 
 <template>
   <li
-    class="relative rounded-3xl border border-border bg-card p-6 shadow-xl shadow-black/20 transition-colors duration-300 hover:border-muted-medium sm:p-8">
+    class="group/card relative rounded-3xl border border-border bg-card p-6 shadow-xl shadow-black/20 transition-colors duration-300 hover:border-muted-medium sm:p-8"
+    :class="{ 'cursor-pointer': projeto.imagem }"
+    @click="alternar">
     <h4 class="font-serif text-2xl font-bold text-foreground">
       <BotaoSeta v-if="projeto.imagem" v-model="aberto" :titulo="projeto.nome" :controla="id" />
       <template v-else>{{ projeto.nome }}</template>
@@ -29,6 +35,7 @@
       :aberto="aberto"
       :src="projeto.imagem"
       :titulo="projeto.nome"
-      :link="projeto.link" />
+      :link="projeto.link"
+      @click.stop />
   </li>
 </template>
