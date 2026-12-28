@@ -56,7 +56,7 @@
       class="flex shrink-0 items-center justify-between gap-1 font-serif text-[15px] text-muted-foreground md:w-40 md:flex-col md:items-end md:justify-center">
       <div class="flex items-center gap-2">
         <span>{{ dataFeito ?? 'Em andamento' }} </span>
-        <span class="font-sans text-xl"> — {{ horas }}</span>
+        <span class="font-sans text-xl"> — {{ horas.toLocaleString('pt-BR') }}</span>
       </div>
 
       <a

@@ -44,7 +44,9 @@
         </p>
       </div>
       <div class="flex items-center gap-3">
-        <span class="text-4xl font-bold text-primary">{{ totalHoras }}h</span>
+        <span class="text-4xl font-bold text-primary"
+          >{{ totalHoras.toLocaleString('pt-BR') }}h</span
+        >
         <p class="max-w-[9ch] text-sm leading-tight text-muted-foreground italic">
           em certificados
         </p>

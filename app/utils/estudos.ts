@@ -8,11 +8,6 @@ export interface Estudo {
 
 export const estudos: Estudo[] = [
   {
-    categoria: 'DevOps',
-    titulo: 'Docker & MV',
-    porcentagem: 5,
-  },
-  {
     categoria: 'Backend',
     titulo: 'React',
     porcentagem: 0,
