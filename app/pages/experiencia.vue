@@ -3,7 +3,7 @@
 </script>
 <template>
   <section id="trajetoria" class="py-18">
-    <div class="text-center font-serif">
+    <div class="entrada text-center font-serif">
       <h3
         class="w-max rounded-full border border-primary px-6 py-1 text-lg text-primary no-underline">
         Trajetória
@@ -19,13 +19,13 @@
       </p>
     </div>
 
-    <div class="mt-10 flex flex-wrap gap-x-10 gap-y-5 font-serif">
+    <div class="entrada mt-10 flex flex-wrap gap-x-10 gap-y-5 font-serif" style="--ordem: 2">
       <div class="flex items-center gap-3">
-        <span class="text-4xl font-bold text-primary">2</span>
+        <Contador :valor="2" class="text-4xl font-bold text-primary" />
         <p class="max-w-[9ch] text-sm leading-tight text-muted-foreground">Experiências</p>
       </div>
       <div class="flex items-center gap-3">
-        <span class="text-4xl font-bold text-primary">6</span>
+        <Contador :valor="6" class="text-4xl font-bold text-primary" />
         <p class="max-w-[13ch] text-sm leading-tight text-muted-foreground">Sistemas no CBPF</p>
       </div>
       <div class="flex items-center gap-3">
@@ -36,21 +36,23 @@
 
     <!-- Timeline-->
     <div class="max-w-1xl relative mx-auto mt-16 pl-8 sm:pl-[2.64rem] lg:mt-24">
-      <div class="absolute top-0 bottom-0 left-2 w-px bg-border" />
+      <div v-surge:coluna class="absolute top-0 bottom-0 left-2 w-px bg-border" />
 
       <div class="flex flex-col gap-8">
         <div v-for="exp in experiencias" :key="exp.titulo" class="relative">
           <span
+            v-surge:ponto="1"
             class="absolute top-10 -left-[1.85rem] h-3 w-3 rounded-full bg-primary sm:-left-10" />
 
-          <CardTrajetoria v-bind="exp" />
+          <CardTrajetoria v-surge v-bind="exp" />
         </div>
       </div>
     </div>
 
     <NuxtLink
+      v-surge
       to="/#cbpf"
-      class="mt-12 inline-flex items-center gap-2 rounded-full border border-muted-medium px-5 py-2 text-sm text-foreground transition-colors hover:bg-primary hover:text-primary-foreground">
+      class="mt-12 inline-flex items-center gap-2 rounded-full border border-muted-medium px-5 py-2 text-sm text-foreground transition duration-300 hover:bg-primary hover:text-primary-foreground motion-safe:hover:-translate-y-0.5">
       Ver os projetos do CBPF
       <Icon name="mdi:arrow-right" size="18" />
     </NuxtLink>

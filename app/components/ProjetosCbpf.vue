@@ -6,7 +6,7 @@
       :class="{
         'md:grid md:grid-cols-2 md:items-center md:gap-6': grupo.projetos.length === 1,
       }">
-      <div>
+      <div v-surge>
         <h3 class="font-serif text-4xl font-bold text-muted-medium italic">{{ grupo.titulo }}</h3>
         <p class="mt-2 max-w-[40ch] leading-relaxed text-muted-foreground">
           {{ grupo.descricao }}
@@ -21,7 +21,11 @@
             ? 'md:mt-0'
             : 'md:grid-cols-2 md:pb-14 md:[&>li:nth-child(even)]:top-14'
         ">
-        <ItemCbpf v-for="projeto in grupo.projetos" :key="projeto.nome" :projeto="projeto" />
+        <ItemCbpf
+          v-for="(projeto, i) in grupo.projetos"
+          :key="projeto.nome"
+          v-surge="i % 2"
+          :projeto="projeto" />
       </ul>
     </section>
   </div>

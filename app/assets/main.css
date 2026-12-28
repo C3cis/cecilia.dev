@@ -136,3 +136,45 @@
     font-size: 20px;
   }
 }
+
+/* Animações: só para quem não pediu menos movimento no sistema */
+@media (prefers-reduced-motion: no-preference) {
+  /* Entrada do topo da página. A ordem na fila vem de --ordem. */
+  .entrada {
+    animation: entrada 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: calc(var(--ordem, 0) * 110ms);
+  }
+  .entrada-imagem {
+    animation: entrada-imagem 1.3s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .pulso {
+    animation: pulso 2.4s ease-out infinite;
+  }
+}
+
+@keyframes entrada {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+@keyframes entrada-imagem {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0 round 1rem);
+    transform: scale(1.06);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 1rem);
+  }
+}
+@keyframes pulso {
+  from {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}

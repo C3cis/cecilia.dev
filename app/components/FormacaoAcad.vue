@@ -47,7 +47,7 @@
         </h4>
 
         <div class="flex flex-col gap-4">
-          <div v-for="disciplina in disciplinas" :key="disciplina.nome">
+          <div v-for="(disciplina, i) in disciplinas" :key="disciplina.nome">
             <div class="mb-1 flex items-center justify-between">
               <span class="text-sm font-medium text-primary-foreground italic">{{
                 disciplina.nome
@@ -57,9 +57,10 @@
               }}</span>
             </div>
 
-            <div class="talic h-2 w-full rounded-full bg-primary-medium">
+            <div class="h-2 w-full rounded-full bg-primary-medium">
               <div
-                class="h-full rounded-full bg-muted-medium transition-all duration-500"
+                v-surge:linha="i + 3"
+                class="h-full rounded-full bg-muted-medium"
                 :style="{ width: (disciplina.nota / 10) * 100 + '%' }" />
             </div>
           </div>

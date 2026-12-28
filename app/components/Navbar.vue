@@ -45,7 +45,7 @@
           v-for="link in navLinks"
           :key="link.to"
           :to="link.to"
-          class="border-t border-border py-3 font-serif text-base text-foreground transition hover:text-muted-medium md:border-0 md:py-0 md:text-[15px]"
+          class="border-t border-border py-3 font-serif text-base text-foreground transition hover:text-muted-medium motion-reduce:after:transition-none md:relative md:border-0 md:py-0 md:text-[15px] md:after:absolute md:after:inset-x-0 md:after:-bottom-1 md:after:h-px md:after:origin-left md:after:scale-x-0 md:after:bg-muted-medium md:after:transition-transform md:after:duration-300 md:hover:after:scale-x-100"
           @click="aberto = false">
           {{ link.name }}
         </NuxtLink>
